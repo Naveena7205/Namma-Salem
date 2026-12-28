@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Salem</title>
+<style>
+:root{--green:#064b38;--deep:#063e30;--cream:#fff9ed;--leaf:#8bbd36}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:#102d24;font-family:Georgia,serif}
+header{height:57px;background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;gap:20px}
+.brand{font-size:30px;font-style:italic;font-weight:bold;white-space:nowrap}.brand span{color:var(--leaf)}
+nav{display:flex;align-items:center;gap:22px}nav a{color:white;text-decoration:none;font-weight:bold;font-size:17px}
+nav a:first-child{background:#fff8e8;color:#123c2e;border-radius:24px;padding:8px 24px}
+.hero{height:265px;background:linear-gradient(90deg,rgba(0,35,25,.20),rgba(0,35,25,.02)),url('assets/hero.jpg') center 48%/cover no-repeat;position:relative;color:white}
+.hero-copy{padding:20px 6.7%;max-width:600px;text-shadow:none}
+.hero h2{font-size:35px;font-style:italic;margin:0}.hero h1{font-size:86px;line-height:1;margin:0;font-style:italic}
+.hero p{font-size:20px;font-weight:bold;font-style:italic;margin:12px 0}
+.pill{display:inline-block;background:#fff8e8;color:#143d2f;border:0;border-radius:24px;padding:9px 22px;font-weight:bold;text-decoration:none;cursor:pointer}
+.section-title{text-align:center;color:var(--green);font-size:30px;font-style:italic;margin:0 0 4px}
+.destinations{padding:0 3.7% 28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fffdf6;border-radius:16px;overflow:hidden;box-shadow:0 3px 8px #0002;border:1px solid #e5ddcf}
+.card img{display:block;width:100%;height:128px;object-fit:cover}
+.card-info{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;gap:6px}
+.card h3{font-size:18px;margin:0 0 4px;color:#123c2e}.card small{font-family:Arial,sans-serif;color:#222}
+.read{background:var(--green);color:white;border:0;border-radius:20px;padding:7px 14px;white-space:nowrap;font-weight:bold;cursor:pointer}
+.about{display:grid;grid-template-columns:44% 1fr;gap:4.3%;align-items:center;padding:0 1.2% 22px}
+.about>img{width:100%;height:160px;object-fit:cover;border-radius:14px}
+.about-copy h2{font-size:29px;color:var(--green);font-style:italic;margin:0 0 7px}
+.about-copy p{font:14px/1.45 Arial,sans-serif;margin:0 0 8px}
+.about-copy .read{padding:8px 17px}
+.bottom{display:grid;grid-template-columns:48% 1fr;gap:3%;padding:0 1.7% 14px}
+.bottom h2{font-size:23px;color:var(--deep);margin:0 0 5px}
+.map-img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.contact-wrap{display:grid;grid-template-columns:1fr 230px;gap:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input,textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:5px;font:14px Arial}
+textarea{grid-column:1/3;height:64px;resize:vertical}
+form button{grid-column:1/2;background:var(--green);color:white;border:0;border-radius:5px;padding:9px;font-weight:bold}
+.details{border-left:1px solid #b8b8a9;padding-left:20px;font:14px/1.8 Arial}
+footer{background:var(--deep);color:white;display:flex;justify-content:space-around;align-items:center;padding:17px 3%;gap:15px}
+footer .brand{font-size:29px}footer p{font-style:italic}footer a{color:white;text-decoration:none;margin:0 5px;font-family:Arial;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.modal-box{background:#fffaf0;border-radius:16px;padding:25px;max-width:440px;width:100%;box-shadow:0 12px 35px #0005;position:relative}
+.modal-box h2{color:var(--green);margin:0 0 10px}.modal-box p{font:15px/1.6 Arial;color:#24352e}
+.close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:25px;cursor:pointer;color:var(--green)}
+@media(max-width:800px){header{height:auto;padding:12px 4%;flex-wrap:wrap}.brand{font-size:25px}nav{gap:12px;flex-wrap:wrap}nav a{font-size:14px}.hero{height:250px}.hero h1{font-size:62px}.hero h2{font-size:27px}.cards{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:12px;padding:0 3% 22px}.bottom{grid-template-columns:1fr;gap:16px}.contact-wrap{grid-template-columns:1fr 180px}footer{flex-wrap:wrap}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.card img{height:165px}.hero-copy{padding:25px 5%}.hero h1{font-size:54px}.contact-wrap{grid-template-columns:1fr}.details{border-left:0;border-top:1px solid #bbb;padding:10px 0 0}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">⛰ Explore Salem <span>❧</span></div>
+  <nav><a href="#home">Home</a><a href="#places">Places⌄</a><a href="#about">About</a><a href="#map">Map</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero" id="home">
+ <div class="hero-copy"><h2>Discover the Beauty of</h2><h1>Salem <span style="color:#8bbd36">❧</span></h1>
+ <p>Explore the hills, waterfalls, lakes and<br> heritage of Salem.</p><a class="pill" href="#places">Explore More →</a></div>
+</section>
+<section class="destinations" id="places">
+ <h2 class="section-title">❧ Popular Destinations ❧</h2>
+ <div class="cards">
+  <article class="card"><img src="assets/yercaud.jpg" alt="Yercaud lake"><div class="card-info"><div><h3>📍 Yercaud</h3><small>Hill Station &amp; Lake</small></div><button class="read" data-place="yercaud">Read More →</button></div></article>
+  <article class="card"><img src="assets/kiliyur-falls.jpg" alt="Kiliyur Falls"><div class="card-info"><div><h3>📍 Kiliyur Falls</h3><small>Natural Waterfall</small></div><button class="read" data-place="falls">Read More →</button></div></article>
+  <article class="card"><img src="assets/mettur-dam.jpg" alt="Mettur Dam"><div class="card-info"><div><h3>📍 Mettur Dam</h3><small>Dam &amp; Reservoir</small></div><button class="read" data-place="mettur">Read More →</button></div></article>
+  <article class="card"><img src="assets/pagoda-point.jpg" alt="Pagoda Point"><div class="card-info"><div><h3>📍 Pagoda Point</h3><small>Mountain Viewpoint</small></div><button class="read" data-place="pagoda">Read More →</button></div></article>
+ </div>
+</section>
+<section class="about" id="about">
+ <img src="assets/about-salem.jpg" alt="Salem landscape">
+ <div class="about-copy"><h2>❧ About Salem</h2><p>Salem is a beautiful district in Tamil Nadu, known for its scenic hills, peaceful lakes, rich culture and vibrant traditions. From the greenery of Yercaud to the historic places, Salem offers a perfect blend of nature and heritage.</p><button class="read" data-place="about">Know More →</button></div>
+</section>
+<section class="bottom">
+ <div class="map-section" id="map">
+    <h2>📍 Find Us On Map</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Salem,Tamil Nadu,India&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy">
+    </iframe>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=Salem,Tamil+Nadu"
+       target="_blank">
+       View Larger Map
+    </a>
+</div>
+ <div id="contact"><h2>✉ Contact Us</h2><div class="contact-wrap">
+  <form onsubmit="event.preventDefault(); alert('Thank you! Your message form is ready to connect to an email service.');"><input placeholder="Your Name" required><input type="email" placeholder="Your Email" required><textarea placeholder="Your Message" required></textarea><button>Send Message</button></form>
+  <div class="details">📍 Salem, Tamil Nadu<br>India – 636001<br>☎ +91 427 123 4567<br>✉ info@exploresalem.in<br><br><b>Follow Us :</b>　●　◎　▶</div>
+ </div></div>
+</section>
+<footer><div class="brand">⛰ Explore Salem <span>❧</span></div><p>Discover • Explore • Experience</p><div><a href="#home">Home</a> | <a href="#places">Places</a> | <a href="#about">About</a> | <a href="#map">Map</a> | <a href="#contact">Contact</a></div><small>© 2026 Explore Salem. All Rights Reserved.</small></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><button class="close" aria-label="Close">×</button><h2 id="modal-title"></h2><p id="modal-text"></p></div></div>
+<script>
+const info={
+ yercaud:["Yercaud","Yercaud is a peaceful hill station in the Shevaroy Hills, known for its cool climate, green landscapes and scenic lake. Visitors can enjoy boating and nature views."],
+ falls:["Kiliyur Falls","Kiliyur Falls is a beautiful natural waterfall near Yercaud. Water flows over rocky terrain into a scenic pool, making it a lovely spot for nature lovers."],
+ mettur:["Mettur Dam","Mettur Dam is built across the River Cauvery and forms the Stanley Reservoir. The wide water view and surrounding landscape make it a notable place in Salem district."],
+ pagoda:["Pagoda Point","Pagoda Point is a popular viewpoint in Yercaud. It offers wide views of the surrounding hills and valleys, especially on clear days."],
+ about:["About Salem","Salem is a district in Tamil Nadu known for its hills, lakes, cultural heritage and natural attractions. Yercaud, Mettur Dam and nearby waterfalls make it a memorable place to explore."]
+};
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-place]').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=info[btn.dataset.place];document.getElementById('modal-title').textContent=item[0];document.getElementById('modal-text').textContent=item[1];modal.classList.add('show');
+}));
+function closeModal(){modal.classList.remove('show')}
+document.querySelector('.close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body></html>
